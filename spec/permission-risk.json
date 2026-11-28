@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "插件权限风险分级与沙箱策略",
+  "description": "对 plugin-manifest.schema.json 的权限枚举做风险分级：low 自动放行、medium 安装时告知、high 安装时必须二次确认。供 App 侧生成「安装前权限/签名可视化确认卡」与 sandbox 白名单策略。与权限枚举逐项对齐，新增权限须同步更新本表。",
+  "levels": {
+    "low": "只读/无外部影响，自动放行",
+    "medium": "有副作用但可逆，安装时列出告知",
+    "high": "高危/不可逆/隐私相关，安装时逐条二次确认并默认拒绝"
+  },
+  "risk": {
+    "storage.read": "low",
+    "storage.write": "medium",
+    "clipboard": "medium",
+    "notification": "low",
+    "boot": "medium",
+    "background": "medium",
+    "overlay": "medium",
+    "widget.home": "low",
+    "theming": "low",
+    "network": "medium",
+    "termux.api": "medium",
+    "container": "high",
+    "exec": "high",
+    "root": "high",
+    "location": "high",
+    "camera": "high",
+    "microphone": "high",
+    "contacts": "high",
+    "phone": "high",
+    "sms": "high",
+    "account": "high",
+    "install.packages": "high"
+  },
+  "sandboxDefaults": {
+    "network": "deny-by-default",
+    "exec": "deny-by-default",
+    "filesystem": "plugin-private-only",
+    "description": "插件默认运行在最小权限沙箱：仅能读写自己的私有目录；network/exec 需显式申请且安装时确认；root/container 等仅官方签名插件可申请。"
+  },
+  "officialOnly": ["root", "container", "install.packages"],
+  "hotReload": {
+    "enabled": true,
+    "events": ["onLoad", "onUnload", "onReload", "onHotPatch"],
+    "description": "开发期改代码无需重启终端：宿主监听插件目录变更，触发 onUnload→onReload；热加载仅在 debug 模式生效，生产包仍走签名校验后全量加载。"
+  }
+}

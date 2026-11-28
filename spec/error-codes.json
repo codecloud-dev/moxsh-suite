@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MoX 全家桶统一错误码表",
+  "description": "所有报错携带统一错误码 + 一句话，用户搜错误码即到官网解释页。短链复用官网 /go 入口：https://mox-site.pages.dev/go?r=<repo>&p=<page>。本表是静态映射，App 与官网共享，零依赖。",
+  "baseUrl": "https://mox-site.pages.dev/go",
+  "codes": [
+    {
+      "code": "MOX-E001",
+      "title": "GPU 设备丢失",
+      "message": "WebGPU 设备已丢失（可能驱动重置或切换显卡），正在恢复。",
+      "repo": "moxwebgpu",
+      "page": "status",
+      "hint": "调用 gpu.reinitialize() 重建上下文；叶子张量需重新上传。"
+    },
+    {
+      "code": "MOX-E002",
+      "title": "计算图存在环",
+      "message": "反向传播要求计算图是无环的（DAG），检测到循环依赖。",
+      "repo": "moxwebgpu",
+      "page": "status",
+      "hint": "检查是否让一个张量间接依赖了自身。"
+    },
+    {
+      "code": "MOX-E003",
+      "title": "额度耗尽已熔断",
+      "message": "今日自动变更额度已用尽，已暂停自动执行。",
+      "repo": "agent-core",
+      "page": "status",
+      "hint": "人工确认后放开，或次日 00:00（本地时间）自动重置。"
+    },
+    {
+      "code": "MOX-P001",
+      "title": "插件签名校验失败",
+      "message": "插件包签名与内置公钥不匹配，已拒绝安装。",
+      "repo": "moxsh-plugins",
+      "page": "security",
+      "hint": "只安装官方目录签名的插件；自签插件需先导入公钥。"
+    },
+    {
+      "code": "MOX-P002",
+      "title": "插件版本被撤销",
+      "message": "该版本已确认存在漏洞，禁止安装或回滚。",
+      "repo": "moxsh-plugins",
+      "page": "security",
+      "hint": "升级到 catalog.json 中的当前版本。"
+    },
+    {
+      "code": "MOX-P003",
+      "title": "插件版本低于地板",
+      "message": "插件版本低于允许安装的最低版本。",
+      "repo": "moxsh-plugins",
+      "page": "security",
+      "hint": "升级到 minVersion 及以上。"
+    },
+    {
+      "code": "MOX-T001",
+      "title": "终端内核异常",
+      "message": "终端内核发生异常，已折叠为错误码返回。",
+      "repo": "moxsh-terminal",
+      "page": "issues",
+      "hint": "用 mox doctor 生成体检报告一并提交。"
+    },
+    {
+      "code": "MOX-R001",
+      "title": "容器启动失败",
+      "message": "proot 容器启动失败（内核/userNS/seccomp 不满足）。",
+      "repo": "moxsh-proot",
+      "page": "issues",
+      "hint": "用 mox-proot doctor 自检并给出修复建议。"
+    }
+  ]
+}

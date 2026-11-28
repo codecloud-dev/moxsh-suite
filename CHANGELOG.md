@@ -56,6 +56,11 @@
 
 > 尚未发布的改动合并后写在这里，发布时归入对应版本段落。
 
+### 新增 (2026-11-28)
+
+- **moxsuite 工具链**（`scripts/moxsuite.mjs`，零依赖）：`init <id>` 生成插件脚手架（manifest + 示例 + CI）、`pack <目录>` 打包 `.mox` 归档、`doctor` 输出可贴 issue 的体检报告（平台/架构/内存/依赖版本/DNS/locale）、`error-code <码>` 查询统一错误码与官网短链、`check-permissions` 校验权限风险表一致性。
+- **规范补齐**：`spec/error-codes.json` 统一全家桶错误码（GPU 丢失/计算图环/额度熔断/插件签名失败/版本撤销/版本地板/终端内核/容器启动），复用官网 `/go` 短链；`spec/permission-risk.json` 给 20 项权限做 low/medium/high 风险分级、sandbox 默认最小权限、3 项仅官方签名可申请、热加载事件协议。
+
 ### 文档 / 依赖维护 (2026-11-14)
 
 - **docs**：复核双语文档与治理文件完整性（README / README.en / CONTRIBUTING / SECURITY / CODE_OF_CONDUCT / LICENSE / CHANGELOG 均齐全且彼此一致）；修正 Gitee 镜像同步频率描述——由「每小时」更正为「每 2 小时 + 手动触发」，与 `gitee-mirror.yml` 实际的 `cron: '23 */2 * * *'` 一致。
