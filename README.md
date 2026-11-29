@@ -167,8 +167,8 @@ git config --global url."https://ghproxy.net/https://github.com/".insteadOf "htt
 
 官网已部署 GitHub Pages（源：`mox-site` 的 `main` 分支根目录）：
 
-- 在线体验页：<https://codecloud-dev.github.io/mox-site/experience.html>
-- 官网首页：<https://codecloud-dev.github.io/mox-site/>
+- 在线体验页：<https://mox-site.pages.dev/experience.html>
+- 官网首页：<https://mox-site.pages.dev/>
 
 本地预览：直接用浏览器打开 `site/index.html`，或 `design/moxsh-ui-mockup.html`。
 

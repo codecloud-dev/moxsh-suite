@@ -143,8 +143,8 @@ git config --global url."https://ghproxy.net/https://github.com/".insteadOf "htt
 
 The website is deployed on GitHub Pages (source: `mox-site`'s `main` branch root):
 
-- Online experience: <https://codecloud-dev.github.io/mox-site/experience.html>
-- Website home: <https://codecloud-dev.github.io/mox-site/>
+- Online experience: <https://mox-site.pages.dev/experience.html>
+- Website home: <https://mox-site.pages.dev/>
 
 Local preview: open `site/index.html`, or `design/moxsh-ui-mockup.html`, directly in a browser.
 
