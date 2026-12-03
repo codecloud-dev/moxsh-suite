@@ -85,7 +85,7 @@ moxsh-suite  (本仓库 / monorepo，默认分支 master)
 <!-- SUBMODULE_PINS:BEGIN 由 scripts/sync-submodule-pins.mjs 自动生成，请勿手改 -->
 | 子模块 | 仓库 | 锁定提交（真实 gitlink） |
 | --- | --- | --- |
-| `app` | `codecloud-dev/moxsh-terminal` | `56cf834`（[查看该提交](https://github.com/codecloud-dev/moxsh-terminal/tree/56cf8346111df5b18bc6f875eede165b4de29b85)） |
+| `app` | `codecloud-dev/moxsh-terminal` | `5b59054`（[查看该提交](https://github.com/codecloud-dev/moxsh-terminal/tree/5b59054dcbf885bc0686586d8047f849eaaad315)） |
 | `site` | `codecloud-dev/mox-site` | `918b51f`（[查看该提交](https://github.com/codecloud-dev/mox-site/tree/918b51f302f2c608dab0225749181774813d6509)） |
 
 > 本区块由 `scripts/sync-submodule-pins.mjs` 从 `git ls-tree HEAD` 生成，CI 由 `check-pins.yml` 校验；
