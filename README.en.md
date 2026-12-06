@@ -106,6 +106,7 @@ If the new commit changes `versionName`, **also update `moxsh-terminal`'s versio
 `app/moxsh/app/build.gradle.kts` at the pinned commit and fails the PR on mismatch.
 CI first checks out the public `app` submodule with `git submodule update --init --depth 1 app`;
 the private `site` submodule is never checked out.
+The matrix currently carries the `2026-12-03` and `2026-12-05` lines; last verified `2026-12-05`.
 
 ## 📑 Directory navigation
 
@@ -178,12 +179,13 @@ Local preview: open `site/index.html`, or `design/moxsh-ui-mockup.html`, directl
 ```bash
 node scripts/check-submodule-pins.mjs           # README pins == real gitlinks
 node scripts/check-compat-matrix.mjs            # structure + real version at pinned commit
+node scripts/check-manifest-schema.mjs          # manifest spec self-consistency / schema parity
 python3 .github/scripts/check_secrets.py --self-test   # rules / placeholders / scan dirs
 python3 .github/scripts/check_secrets.py         # whole-repo secret scan (incl. .github/)
 node design/tests/test_ui.js                    # needs playwright@1.58.1 + chromium
 ```
 
-The first four run via `check-pins.yml` / `secret-scan.yml`; UI assertions run via
+The first three node checks run via `check-pins.yml`, the two secret scans via `secret-scan.yml`; UI assertions run via
 `design-ui-test.yml`; `pages.yml` only publishes `pages/` and never touches private submodules.
 There is no top-level `package.json`: playwright is installed temporarily by the UI workflow
 and never enters the dependency tree.

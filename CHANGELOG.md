@@ -4,6 +4,21 @@
 
 本文件记录**显著的**用户可见变更。琐碎的排版、内部重构、CI 微调不单独列条目；完整逐笔记录请看 [提交历史](../../commits/master) 与 [Releases](../../releases)。
 
+## 2026-12-05
+
+- 兼容矩阵新增 12-05 批次：terminal `1.1.0` / Fenestra `0.2.2` / proot `0.9.4` / gpu `1.2.1` / agent-core `1.2.1` / plugins `1.1.0`；顶层 `generatedAt` 同步到 12-05。版本取自各仓真实构建文件，Fenestra 改用 `package.json` 的真实版本。
+- `spec/plugin-manifest.schema.json` 校齐：`integrity` 的 checksum / signature `value` 补 `minLength:1`，semver 正则字面与插件仓库一致；新增 `scripts/check-manifest-schema.mjs` 守门并纳入 `check-pins.yml`。
+- `check-compat-matrix.mjs` 增强：每条 releaseLine 校验 `generatedAt` 格式，并要求覆盖 terminal / proot / gpu / agent-core / plugins / Fenestra 六个组件，防止更新矩阵时漏行。
+- 子模块 pin 核验：`git submodule status` 真实取 `app` 5b59054 / `site` 918b51f，中英 README pin 区块与 gitlink 一致；`site` 未检出，不把工作树残留当 pin。
+- 索引页核验：Fenestra 卡片已在位；clone 指引明确只初始化公开的 `app`，不拉私有 `site`；版本编排说明的矩阵核对日期更新到 2026-12-05。
+- README / README.en 本地校验命令清单补 `check-manifest-schema.mjs`，并纠正各命令所属 workflow 的表述。
+
+**真跑命令与退出码**（2026-12-05）：
+
+- `node scripts/check-submodule-pins.mjs` EXIT=0：两份 README 与 gitlink 一致。
+- `node scripts/check-compat-matrix.mjs` EXIT=0：**48 通过 / 0 失败**。
+- `node scripts/check-manifest-schema.mjs` EXIT=0：**36 通过 / 0 失败**。
+
 ## 2026-11-21
 
 - 兼容矩阵更新到本批次真实版本：terminal `1.0.3` / proot `0.9.3` / gpu `1.1.5` / agent-core `1.1.3` / plugins `1.0.5` / Fenestra `0.1.2`。

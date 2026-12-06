@@ -114,6 +114,7 @@ git add README.md README.en.md && git commit --amend --no-edit
 
 各仓「哪些版本是同一期发布、一起测过」见 [兼容矩阵](compat-matrix.json)；
 本仓库不产二进制，自身不设独立版本号，版本基准就是上面的 gitlink + 该矩阵。
+矩阵当前含 `2026-12-03` 与 `2026-12-05` 两个批次，最后核对日期 `2026-12-05`。
 
 ### 国内网络：子模块走 Gitee 镜像
 
@@ -202,12 +203,13 @@ git config --global url."https://ghproxy.net/https://github.com/".insteadOf "htt
 ```bash
 node scripts/check-submodule-pins.mjs           # README pin == 真实 gitlink
 node scripts/check-compat-matrix.mjs            # 结构 + pin 处真实版本核对（app 需在 pin）
+node scripts/check-manifest-schema.mjs          # 插件清单规范自洽 + 与插件仓 schema 同构
 python3 .github/scripts/check_secrets.py --self-test   # 规则/占位符/扫描目录自测
 python3 .github/scripts/check_secrets.py         # 全仓密钥扫描（含 .github/）
 node design/tests/test_ui.js                    # 需 playwright@1.58.1 + chromium
 ```
 
-前三条走 `check-pins.yml` / `secret-scan.yml`，UI 断言走 `design-ui-test.yml`；
+前三条 node 校验走 `check-pins.yml`，两条 secret-scan 走 `secret-scan.yml`，UI 断言走 `design-ui-test.yml`；
 `pages.yml` 只发布 `pages/`，不碰私有子模块。本仓无顶层 `package.json`，playwright
 由 UI workflow 临时安装，不进依赖树。
 

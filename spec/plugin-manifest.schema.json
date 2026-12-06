@@ -19,7 +19,7 @@
     "nameI18n": { "$ref": "#/$defs/i18nString" },
     "version": {
       "type": "string",
-      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?$",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[A-Za-z-][0-9A-Za-z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\\+([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?$",
       "description": "语义化版本 SemVer 2.0.0，如 1.2.0 / 2.0.0-beta.1。"
     },
     "author": { "$ref": "#/$defs/person" },
@@ -414,8 +414,8 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "checksum": { "type": "object", "required": ["algo", "value"], "additionalProperties": false, "properties": { "algo": { "type": "string", "enum": ["sha256", "sha512"] }, "value": { "type": "string" } } },
-        "signature": { "type": "object", "required": ["algo", "value"], "additionalProperties": false, "properties": { "algo": { "type": "string", "enum": ["ed25519", "rsa-pss", "ecdsa"] }, "value": { "type": "string" }, "keyId": { "type": "string" }, "certFingerprint": { "type": "string" }, "timestamp": { "type": "string", "format": "date-time" } } }
+        "checksum": { "type": "object", "required": ["algo", "value"], "additionalProperties": false, "properties": { "algo": { "type": "string", "enum": ["sha256", "sha512"] }, "value": { "type": "string", "minLength": 1 } } },
+        "signature": { "type": "object", "required": ["algo", "value"], "additionalProperties": false, "properties": { "algo": { "type": "string", "enum": ["ed25519", "rsa-pss", "ecdsa"] }, "value": { "type": "string", "minLength": 1 }, "keyId": { "type": "string" }, "certFingerprint": { "type": "string" }, "timestamp": { "type": "string", "format": "date-time" } } }
       }
     }
   }

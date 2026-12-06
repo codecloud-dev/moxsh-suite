@@ -16,9 +16,17 @@ ok(typeof m.limitation === 'string' && m.limitation.length > 0, '必须如实写
 
 for (const line of m.releaseLines ?? []) {
   ok(typeof line.line === 'string' && line.line.length > 0, 'releaseLine 缺 line 名称');
+  ok(/^\d{4}-\d{2}-\d{2}$/.test(line.generatedAt ?? ''), `${line.line} 的 generatedAt 应为 YYYY-MM-DD`);
   ok(Array.isArray(line.components) && line.components.length > 0, `${line.line} 缺 components`);
   for (const c of line.components ?? []) {
     ok(!!c.repo && !!c.version && !!c.source, `${line.line} 有 component 缺 repo/version/source`);
+  }
+  // 每个批次都必须覆盖这六个被共同验证的组件，防止更新矩阵时漏行。
+  const repos = new Set((line.components ?? []).map((c) => c.repo));
+  for (const need of ['codecloud-dev/moxsh-terminal', 'codecloud-dev/moxsh-proot',
+                      'codecloud-dev/moxwebgpu', 'codecloud-dev/agent-core',
+                      'codecloud-dev/moxsh-plugins', 'codecloud-dev/Fenestra']) {
+    ok(repos.has(need), `${line.line} 缺组件 ${need}`);
   }
   const term = (line.components ?? []).find((c) => c.repo === 'codecloud-dev/moxsh-terminal');
   ok(!!term, `${line.line} 缺 moxsh-terminal 版本声明`);
