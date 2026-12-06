@@ -6,31 +6,31 @@
   "releaseLines": [
     {
       "line": "2026-12-05 兼容批次",
-      "note": "本批次同步 Fenestra 0.2.2 与插件目录 1.1.0；terminal / proot / gpu / agent-core 沿用 12-03 批次已验证组合，版本均取自各仓真实构建文件。",
+      "note": "本批次同步 Fenestra 0.3.0、moxsh-terminal 1.2.0、moxsh-proot 0.10.0、moxwebgpu 1.3.0、agent-core 1.3.0 与插件目录 1.1.0，版本均取自各仓真实构建文件。",
       "components": [
         {
           "repo": "codecloud-dev/moxsh-terminal",
-          "version": "1.1.0",
+          "version": "1.2.0",
           "source": "app/moxsh/app/build.gradle.kts → versionName（gitlink pin 处）"
         },
         {
           "repo": "codecloud-dev/Fenestra",
-          "version": "0.2.2",
+          "version": "0.3.0",
           "source": "package.json → version"
         },
         {
           "repo": "codecloud-dev/moxsh-proot",
-          "version": "0.9.4",
+          "version": "0.10.0",
           "source": "Cargo.toml → version"
         },
         {
           "repo": "codecloud-dev/moxwebgpu",
-          "version": "1.2.1",
+          "version": "1.3.0",
           "source": "package.json → version"
         },
         {
           "repo": "codecloud-dev/agent-core",
-          "version": "1.2.1",
+          "version": "1.3.0",
           "source": "package.json → version"
         },
         {
