@@ -14,6 +14,13 @@ ok(/^\d{4}-\d{2}-\d{2}$/.test(m.generatedAt ?? ''), 'generatedAt 应为 YYYY-MM-
 ok(Array.isArray(m.releaseLines) && m.releaseLines.length > 0, 'releaseLines 为空');
 ok(typeof m.limitation === 'string' && m.limitation.length > 0, '必须如实写明 limitation（不得假装跨仓实时）');
 
+// 只有「最新批次」才可用当前 checkout 的 app 子模块做版本核对；历史批次是
+// 当时的版本快照，本就该保留旧值，用今天的 pin 去核对必然误报。取 generatedAt
+// 最大者作为最新批次（与数组顺序无关）。
+const latestGeneratedAt = m.releaseLines.reduce(
+  (max, l) => (l.generatedAt > max ? l.generatedAt : max), '',
+);
+
 for (const line of m.releaseLines ?? []) {
   ok(typeof line.line === 'string' && line.line.length > 0, 'releaseLine 缺 line 名称');
   ok(/^\d{4}-\d{2}-\d{2}$/.test(line.generatedAt ?? ''), `${line.line} 的 generatedAt 应为 YYYY-MM-DD`);
@@ -34,7 +41,8 @@ for (const line of m.releaseLines ?? []) {
   // 前提：app 必须正好停在本仓 gitlink 指向的提交。否则比的是开发者本地任意
   // checkout（如 main HEAD）的版本，会把「子模块没更新」误判成「矩阵写错了」。
   const gradle = join(ROOT, 'app', 'moxsh', 'app', 'build.gradle.kts');
-  if (term && existsSync(gradle)) {
+  const isLatest = line.generatedAt === latestGeneratedAt;
+  if (term && isLatest && existsSync(gradle)) {
     let atPin = false;
     try {
       const tree = execFileSync('git', ['ls-tree', 'HEAD', 'app'], { cwd: ROOT, encoding: 'utf8' });
@@ -53,9 +61,10 @@ for (const line of m.releaseLines ?? []) {
       if (hit) ok(hit[1] === term.version,
         `矩阵声明 moxsh-terminal=${term.version}，但 pin 的 app 子模块 versionName=${hit[1]}（请更新 compat-matrix.json）`);
     }
-  } else if (term) {
+  } else if (term && isLatest && !existsSync(gradle)) {
     console.log('  · app 子模块未 checkout，跳过本地版本核对（CI 仅校验结构）');
   }
+  // 历史批次（非最新）只做结构校验，不用当前 pin 核对版本——那是当时的快照。
 }
 
 console.log(`\n结果：${pass} 通过 / ${fail} 失败`);
