@@ -85,8 +85,8 @@ moxsh-suite  (本仓库 / monorepo，默认分支 master)
 <!-- SUBMODULE_PINS:BEGIN 由 scripts/sync-submodule-pins.mjs 自动生成，请勿手改 -->
 | 子模块 | 仓库 | 锁定提交（真实 gitlink） |
 | --- | --- | --- |
-| `app` | `codecloud-dev/moxsh-terminal` | `e16e26d`（[查看该提交](https://github.com/codecloud-dev/moxsh-terminal/tree/e16e26de1b538db98d58507b638519d924ce0afa)） |
-| `site` | `codecloud-dev/mox-site` | `918b51f`（[查看该提交](https://github.com/codecloud-dev/mox-site/tree/918b51f302f2c608dab0225749181774813d6509)） |
+| `app` | `codecloud-dev/moxsh-terminal` | `27c74da`（[查看该提交](https://github.com/codecloud-dev/moxsh-terminal/tree/27c74dafe53148f7ab173ef3e79b207e301052f7)） |
+| `site` | `codecloud-dev/mox-site` | `fc9a35e`（[查看该提交](https://github.com/codecloud-dev/mox-site/tree/fc9a35eed1cf2918ba45a4d5d1154c69ee8a05ac)） |
 
 > 本区块由 `scripts/sync-submodule-pins.mjs` 从 `git ls-tree HEAD` 生成，CI 由 `check-pins.yml` 校验；
 > 手动改这里会在下次 PR 直接失败。bump 子模块后请重跑 `node scripts/sync-submodule-pins.mjs`
@@ -114,7 +114,7 @@ git add README.md README.en.md && git commit --amend --no-edit
 
 各仓「哪些版本是同一期发布、一起测过」见 [兼容矩阵](compat-matrix.json)；
 本仓库不产二进制，自身不设独立版本号，版本基准就是上面的 gitlink + 该矩阵。
-矩阵当前含 `2026-12-03` 与 `2026-12-05` 两个批次，最后核对日期 `2026-12-05`。
+矩阵当前含 `2026-12-03`、`2026-12-05` 与 `2026-12-10` 三个批次，最后核对日期 `2026-12-10`。最新批次把终端 `1.2.2` 的「官方能力 Bundle 化」与八仓发布线收进同一张表；小模型仓 `mox-llm-studio` 按要求排除。
 
 ### 国内网络：子模块走 Gitee 镜像
 

@@ -1,9 +1,66 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05",
-  "source": "各仓构建文件的真实值；CI 校验结构，并用已 checkout 的 app 子模块核对 moxsh-terminal 版本。",
+  "generatedAt": "2026-12-10",
+  "source": "各仓构建文件的真实值；app gitlink 指向 terminal 27c74da，site gitlink 指向 mox-site fc9a35e。CI 校验结构，并用已 checkout 的 app 子模块核对终端版本。",
   "limitation": "这不是跨仓实时数据。其它仓发新版后需人工更新本文件；CI 不会假装能实时读取外部仓库，也不会因为外部仓库升级而误报本仓失败。",
   "releaseLines": [
+    {
+      "line": "2026-12-10 dsh 式可替换插件批次",
+      "note": "本批次把官方能力 Bundle 化模型推到全仓（小模型仓 mox-llm-studio 除外）：terminal 1.2.2、plugins 1.2.0（50 插件 / 6 个替换官方插槽）、proot 0.10.2、agent-core 1.3.1、Fenestra 0.3.1、mox-id 0.1.4、moxwebgpu 1.3.1、pdf-lib-plus 1.20.1。版本均取自各仓真实构建文件。",
+      "components": [
+        {
+          "repo": "codecloud-dev/moxsh-terminal",
+          "version": "1.2.2",
+          "source": "app gitlink 27c74da → moxsh/app/build.gradle.kts → versionName"
+        },
+        {
+          "repo": "codecloud-dev/moxsh-plugins",
+          "version": "1.2.0",
+          "source": "catalog.json → repoVersion"
+        },
+        {
+          "repo": "codecloud-dev/moxsh-proot",
+          "version": "0.10.2",
+          "source": "Cargo.toml → version"
+        },
+        {
+          "repo": "codecloud-dev/agent-core",
+          "version": "1.3.1",
+          "source": "package.json → version"
+        },
+        {
+          "repo": "codecloud-dev/Fenestra",
+          "version": "0.3.1",
+          "source": "package.json → version"
+        },
+        {
+          "repo": "codecloud-dev/mox-id",
+          "version": "0.1.4",
+          "source": "package.json → version"
+        },
+        {
+          "repo": "codecloud-dev/moxwebgpu",
+          "version": "1.3.1",
+          "source": "package.json → version"
+        },
+        {
+          "repo": "codecloud-dev/pdf-lib-plus",
+          "version": "1.20.1",
+          "source": "package.json → version"
+        },
+        {
+          "repo": "codecloud-dev/mox-site",
+          "version": "unversioned",
+          "source": "静态站，无版本号；gitlink fc9a35e 指向本批次文档更新"
+        },
+        {
+          "repo": "codecloud-dev/moxsh-suite",
+          "version": "unversioned",
+          "source": "聚合仓，无独立版本号；以 gitlink + 本矩阵为准"
+        }
+      ],
+      "generatedAt": "2026-12-10"
+    },
     {
       "line": "2026-12-05 兼容批次",
       "note": "本批次同步 Fenestra 0.3.0、moxsh-terminal 1.2.0、moxsh-proot 0.10.0、moxwebgpu 1.3.0、agent-core 1.3.0 与插件目录 1.1.0，版本均取自各仓真实构建文件。",

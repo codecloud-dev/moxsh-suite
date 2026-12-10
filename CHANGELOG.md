@@ -4,6 +4,18 @@
 
 本文件记录**显著的**用户可见变更。琐碎的排版、内部重构、CI 微调不单独列条目；完整逐笔记录请看 [提交历史](../../commits/master) 与 [Releases](../../releases)。
 
+## 2026-12-10
+
+- 兼容矩阵新增 `2026-12-10 dsh 式可替换插件批次`：terminal `1.2.2` / plugins `1.2.0` / proot `0.10.2` / agent-core `1.3.1` / Fenestra `0.3.1` / mox-id `0.1.4` / moxwebgpu `1.3.1` / pdf-lib-plus `1.20.1`；顶层 `generatedAt` 同步到 12-10。版本取自各仓真实构建文件，小模型仓 `mox-llm-studio` 按要求排除。
+- `app` 子模块 bump 到 terminal `27c74da`（官方能力 Bundle 化 + Consumer 接线），`site` gitlink bump 到官网 `fc9a35e`（dsh Bundle 模型中英文档同步）；两份 README 的 pin 区块由脚本重新生成。
+- 插件规范叙述同步：官方功能是 `bundle.official` 默认插槽而非不可替换内核，`kernel.*` 不保留，唯一信任锚为 `market.official`；插件目录 50 项，其中 6 项真实替换官方插槽。
+
+**真跑命令与退出码**（2026-12-10）：
+
+- `node scripts/check-submodule-pins.mjs` EXIT=0：两份 README 与 gitlink 一致。
+- `node scripts/check-compat-matrix.mjs` EXIT=0：新批次与历史批次结构校验通过，pin 处终端版本真值一致。
+- `node scripts/check-manifest-schema.mjs` EXIT=0：插件清单规范自洽。
+
 ## 2026-12-05
 
 - 兼容矩阵新增 12-05 批次：terminal `1.1.0` / Fenestra `0.2.2` / proot `0.9.4` / gpu `1.2.1` / agent-core `1.2.1` / plugins `1.1.0`；顶层 `generatedAt` 同步到 12-05。版本取自各仓真实构建文件，Fenestra 改用 `package.json` 的真实版本。
