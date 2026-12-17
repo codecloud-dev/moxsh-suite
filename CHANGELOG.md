@@ -4,6 +4,12 @@
 
 本文件记录**显著的**用户可见变更。琐碎的排版、内部重构、CI 微调不单独列条目；完整逐笔记录请看 [提交历史](../../commits/master) 与 [Releases](../../releases)。
 
+## 2026-12-11
+
+- 兼容矩阵新增 `2026-12-11 真修与安卓实跑批次`：terminal `1.2.2` / plugins `1.3.0` / proot `0.10.3` / agent-core `1.3.2` / Fenestra `0.3.1`（core `0.2.2`）/ mox-id `0.1.5` / moxwebgpu `1.3.2` / pdf-lib-plus `1.21.0`；顶层 `generatedAt` 同步到 12-11。版本取自各仓真实构建文件，小模型仓 `mox-llm-studio` 按要求排除。
+- 矩阵明确区分「源码升级」与「从最新源码重建的 Android 产物」：终端 APK 修复 JNI 导出与 C++ 运行库链接，Fenestra APK 在 core 改动后重建；旧包不再作为新版本依据。
+- `node scripts/check-compat-matrix.mjs` EXIT=0：**85 通过 / 0 失败**。
+
 ## 2026-12-10
 
 - 兼容矩阵新增 `2026-12-10 dsh 式可替换插件批次`：terminal `1.2.2` / plugins `1.2.0` / proot `0.10.2` / agent-core `1.3.1` / Fenestra `0.3.1` / mox-id `0.1.4` / moxwebgpu `1.3.1` / pdf-lib-plus `1.20.1`；顶层 `generatedAt` 同步到 12-10。版本取自各仓真实构建文件，小模型仓 `mox-llm-studio` 按要求排除。
