@@ -1,9 +1,71 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-11",
+  "generatedAt": "2026-12-18",
   "source": "各仓构建文件的真实值；app gitlink 仍指向 terminal 27c74da（版本 1.2.2 未变），site gitlink 指向 mox-site fc9a35e。2026-12-11 批次记录源码升级与从最新源码重建的 Android 产物，提交后再 bump gitlink。",
   "limitation": "这不是跨仓实时数据。其它仓发新版后需人工更新本文件；CI 不会假装能实时读取外部仓库，也不会因为外部仓库升级而误报本仓失败。",
   "releaseLines": [
+    {
+      "line": "2026-12-18 全仓升级、桌面包与安卓实跑批次",
+      "note": "本批次所有仓库均有真实变更：终端 1.2.4 修复插件市场入口；Fenestra 0.3.2 从源码重建 x86_64 APK 并构建 deb/exe；mox-llm-studio 0.2.0 自研推理引擎纳入升级；插件市场扩到 60 个自研插件；新增收据 nonce 重放防护、PDF 签名告警、后端决策纯函数化。版本均取自各仓真实构建文件。",
+      "components": [
+        {
+          "repo": "codecloud-dev/moxsh-terminal",
+          "version": "1.2.4",
+          "source": "app/build.gradle.kts versionName / versionCode 72"
+        },
+        {
+          "repo": "codecloud-dev/Fenestra",
+          "version": "0.3.2",
+          "source": "package.json / tauri.conf.json / Cargo.toml"
+        },
+        {
+          "repo": "codecloud-dev/mox-llm-studio",
+          "version": "0.2.0",
+          "source": "Cargo.toml；自研推理引擎受管运行时"
+        },
+        {
+          "repo": "codecloud-dev/moxsh-plugins",
+          "version": "1.4.0",
+          "source": "catalog.json repoVersion；60 个插件"
+        },
+        {
+          "repo": "codecloud-dev/moxsh-proot",
+          "version": "0.10.3",
+          "source": "Cargo.toml；doctor 插槽信任模型自检"
+        },
+        {
+          "repo": "codecloud-dev/agent-core",
+          "version": "1.3.3",
+          "source": "package.json；通用化能力正式发布"
+        },
+        {
+          "repo": "codecloud-dev/moxwebgpu",
+          "version": "1.3.3",
+          "source": "package.json；planBackend 纯函数"
+        },
+        {
+          "repo": "codecloud-dev/mox-id",
+          "version": "0.1.6",
+          "source": "package.json；收据 nonce 与重放防护"
+        },
+        {
+          "repo": "codecloud-dev/pdf-lib-plus",
+          "version": "1.21.1",
+          "source": "package.json；数字签名告警"
+        },
+        {
+          "repo": "codecloud-dev/mox-site",
+          "version": "unversioned",
+          "source": "文档站点；同步版本与下载证据"
+        },
+        {
+          "repo": "codecloud-dev/moxsh-suite",
+          "version": "unversioned",
+          "source": "聚合仓；以 gitlink + 本矩阵为准"
+        }
+      ],
+      "generatedAt": "2026-12-18"
+    },
     {
       "line": "2026-12-11 真修与安卓实跑批次",
       "note": "本批次不靠旧包冒充新包：终端 JNI 导出与 C++ 运行库链接真修，双架构 APK 从最新源码重建；Fenestra 双架构 APK 亦从最新源码重建。源码侧 agent-core 1.3.2 新增 durable run，moxwebgpu 1.3.2 新增 adapter 能力探测，plugins 1.3.0 扩到 56 个插件，proot 0.10.3 doctor 校验 MFP 信任模型，mox-id 0.1.5 市场信任收据，pdf-lib-plus 1.21.0 交互能力顾问；小模型仓 mox-llm-studio 按要求排除。",
