@@ -1,9 +1,71 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-18",
-  "source": "各仓构建文件真实值。2026-12-18 晚间批次：终端 1.3.0 纯自研 bootstrap、proot 0.10.4，APK 从最新源码重建并在 Android arm64 TCG 模拟器实跑。",
+  "generatedAt": "2026-12-20",
+  "source": "各仓构建文件真实值 + 2026-12-20 版本四段式扩展目标版本。本批次在现有三段版本后追加第四段 4 位小数（大改 .0100 / 小改 .0001）；构建文件仍为三段，四段版本以各仓 tag / Release / 文档为准。",
   "limitation": "这不是跨仓实时数据。其它仓发新版后需人工更新本文件；CI 不会假装能实时读取外部仓库，也不会因为外部仓库升级而误报本仓失败。",
   "releaseLines": [
+    {
+      "line": "2026-12-20 全仓版本四段式扩展批次",
+      "note": "按用户确认的版本规则，在现有三段版本后追加第四段 4 位小数：大改仓记 .0100、小改仓记 .0001。本批次登记 11 个仓库的目标版本；mox-llm-studio 是完全自研、内置、零三方依赖的推理引擎（非小模型），按大改仓 .0100 纳入；真正排除的是未克隆的小模型仓 molecule-lm。npm / Cargo 的 semver 不接受四段，各仓构建文件仍保留三段，四段版本以 tag / Release / CHANGELOG 为准。",
+      "components": [
+        {
+          "repo": "codecloud-dev/moxsh-terminal",
+          "version": "1.3.0.0100",
+          "source": "大改仓 .0100；构建文件仍为 1.3.0，四段目标版本以 tag v1.3.0.0100 为准"
+        },
+        {
+          "repo": "codecloud-dev/moxsh-proot",
+          "version": "0.10.4.0100",
+          "source": "大改仓 .0100；构建文件仍为 0.10.4，四段目标版本以 tag v0.10.4.0100 为准"
+        },
+        {
+          "repo": "codecloud-dev/moxsh-plugins",
+          "version": "1.4.0.0100",
+          "source": "大改仓 .0100；构建文件仍为 1.4.0，四段目标版本以 tag v1.4.0.0100 为准"
+        },
+        {
+          "repo": "codecloud-dev/Fenestra",
+          "version": "0.3.2.0100",
+          "source": "大改仓 .0100；构建文件仍为 0.3.2，四段目标版本以 tag v0.3.2.0100 为准"
+        },
+        {
+          "repo": "codecloud-dev/mox-llm-studio",
+          "version": "0.4.0.0100",
+          "source": "大改仓 .0100；完全自研内置推理引擎，Cargo 构建文件仍为 0.4.0，四段目标版本以 tag v0.4.0.0100 为准"
+        },
+        {
+          "repo": "codecloud-dev/agent-core",
+          "version": "1.3.3.0001",
+          "source": "小改仓 .0001；构建文件仍为 1.3.3，四段目标版本以 tag v1.3.3.0001 为准"
+        },
+        {
+          "repo": "codecloud-dev/moxwebgpu",
+          "version": "1.3.3.0001",
+          "source": "小改仓 .0001；构建文件仍为 1.3.3，四段目标版本以 tag v1.3.3.0001 为准"
+        },
+        {
+          "repo": "codecloud-dev/mox-id",
+          "version": "0.1.6.0001",
+          "source": "小改仓 .0001；构建文件仍为 0.1.6，四段目标版本以 tag v0.1.6.0001 为准"
+        },
+        {
+          "repo": "codecloud-dev/pdf-lib-plus",
+          "version": "1.21.1.0001",
+          "source": "小改仓 .0001；构建文件仍为 1.21.1，四段目标版本以 tag v1.21.1.0001 为准"
+        },
+        {
+          "repo": "codecloud-dev/moxsh-suite",
+          "version": "1.0.1.0001",
+          "source": "小改仓 .0001；聚合仓无顶层 package.json，四段版本以 tag v1.0.1.0001 / CHANGELOG 为准"
+        },
+        {
+          "repo": "codecloud-dev/mox-site",
+          "version": "unversioned",
+          "source": "文档站点无版本号；本批次仅做版本与兼容矩阵文档同步"
+        }
+      ],
+      "generatedAt": "2026-12-20"
+    },
     {
       "line": "2026-12-18 晚间 纯自研 bootstrap 重大升级批次",
       "note": "终端 1.3.0 彻底移除 Termux 官方 bootstrap：自研静态 busybox 核心（4 ABI，每包约 0.8MB，比官方 30MB 小约 37 倍）入库、零网络装上即用、ABI 无感匹配、Android 10+ noexec 根治、中文提示符与国内源优先；moxsh-proot 0.10.4 doctor 增加自研 bootstrap 来源自检，与终端同步。自研包由 scripts/bootstrap/build-bootstrap.sh 可复现构建，4 包 SHA-256 校验通过，APK 从最新源码重建。",

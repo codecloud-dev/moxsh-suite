@@ -9,7 +9,7 @@
   <a href="https://github.com/codecloud-dev/moxsh-suite"><img src="https://img.shields.io/badge/MoX_Series-%E8%B5%84%E4%BA%A7%E6%80%BB%E5%85%A5%E5%8F%A3-8a7bff?style=for-the-badge&logo=github&logoColor=white" alt="MoX Series: 资产总入口"></a>
   <a href="https://github.com/codecloud-dev/moxsh-suite/blob/master/README.md"><img src="https://img.shields.io/badge/monorepo-%E5%AD%90%E6%A8%A1%E5%9D%97-14181A?style=for-the-badge&logo=git&logoColor=F05032" alt="monorepo: 子模块"></a>
   <a href="https://github.com/codecloud-dev/moxsh-suite/blob/master/README.md"><img src="https://img.shields.io/badge/docs-%E8%AE%BE%E8%AE%A1_%2F_%E8%A7%84%E8%8C%83-14181A?style=for-the-badge&logo=gitbook&logoColor=2088FF" alt="docs: 设计 / 规范"></a>
-  <a href="https://github.com/codecloud-dev/moxsh-suite/blob/master/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-14181A?style=for-the-badge&logo=github&logoColor=37d5d3" alt="version: 1.0.1"></a>
+  <a href="https://github.com/codecloud-dev/moxsh-suite/blob/master/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1.0001-14181A?style=for-the-badge&logo=github&logoColor=37d5d3" alt="version: 1.0.1.0001"></a>
   <a href="https://github.com/codecloud-dev/moxsh-suite/blob/master/README.md"><img src="https://img.shields.io/badge/docs-%E4%B8%AD_%2F_EN-14181A?style=for-the-badge&logo=gitbook&logoColor=ff7ac3" alt="docs: 中 / EN"></a>
 </p>
 
@@ -113,8 +113,13 @@ git add README.md README.en.md && git commit --amend --no-edit
 > 再做这项核对；private 的 `site` 始终不检出。
 
 各仓「哪些版本是同一期发布、一起测过」见 [兼容矩阵](compat-matrix.json)；
-本仓库不产二进制，自身不设独立版本号，版本基准就是上面的 gitlink + 该矩阵。
-矩阵当前含 `2026-12-03`、`2026-12-05` 与 `2026-12-10` 三个批次，最后核对日期 `2026-12-10`。最新批次把终端 `1.2.2` 的「官方能力 Bundle 化」与八仓发布线收进同一张表；小模型仓 `mox-llm-studio` 按要求排除。
+本仓库不产二进制，版本基准是上面的 gitlink + 该矩阵。按本次版本规则，本仓以
+`1.0.1.0001` 标识文档 / CI 契约升级（tag `v1.0.1.0001`），四段版本以 tag / Release /
+CHANGELOG 为准；npm semver 不接受四段，本仓无顶层 `package.json` 可改。
+矩阵当前含 `2026-12-18` 与 `2026-12-20` 等批次，最后核对日期 `2026-12-20`。最新批次
+`2026-12-20 全仓版本四段式扩展批次` 登记 11 个仓库目标版本；`mox-llm-studio` 是完全
+自研、内置、零三方依赖的推理引擎（非小模型），按大改仓 `.0100` 纳入；本批次排除的是
+未克隆的小模型仓 `molecule-lm`。
 
 ### 国内网络：子模块走 Gitee 镜像
 

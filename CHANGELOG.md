@@ -4,6 +4,17 @@
 
 本文件记录**显著的**用户可见变更。琐碎的排版、内部重构、CI 微调不单独列条目；完整逐笔记录请看 [提交历史](../../commits/master) 与 [Releases](../../releases)。
 
+## [1.0.1.0001] - 2026-12-20
+
+> 版本规则升级：在现有版本后追加第四段 4 位小数，按改动规模分级（大改 `.0100` / 小改 `.0001`）。本仓为小改仓，`1.0.1 → 1.0.1.0001`，tag `v1.0.1.0001`。本仓不产二进制；npm semver 不接受四段，且本仓无顶层 `package.json`，四段版本以 tag / Release / CHANGELOG 为准。
+
+### 变更
+
+- 兼容矩阵新增 `2026-12-20 全仓版本四段式扩展批次`，登记 11 个仓库目标版本：terminal `1.3.0.0100` / proot `0.10.4.0100` / plugins `1.4.0.0100` / Fenestra `0.3.2.0100` / mox-llm-studio `0.4.0.0100` / agent-core `1.3.3.0001` / moxwebgpu `1.3.3.0001` / mox-id `0.1.6.0001` / pdf-lib-plus `1.21.1.0001` / suite `1.0.1.0001` / mox-site 文档同步。
+- 纠正长期沿用的误述：`mox-llm-studio` 是**完全自研、内置、零三方依赖的推理引擎**（多设备计算 + Q8/Q4 量化 + OpenAI 兼容服务），不是小模型，按大改仓 `.0100` 纳入；本批次真正排除的是未克隆的小模型仓 `molecule-lm`。
+- README 中英版本徽章 `1.0.1 → 1.0.1.0001`，矩阵批次说明同步到 2026-12-20，并说明四段版本与三段构建文件的关系。
+- `scripts/check-compat-matrix.mjs`：四段式目标版本不再拿去和构建文件里的三段 `versionName` 核对（那必然误报），改以 tag / Release 为准；真跑 `check-compat-matrix.mjs` **145 通过 / 0 失败**、`check-submodule-pins.mjs` EXIT=0。
+
 ## 2026-12-11
 
 - 兼容矩阵新增 `2026-12-11 真修与安卓实跑批次`：terminal `1.2.2` / plugins `1.3.0` / proot `0.10.3` / agent-core `1.3.2` / Fenestra `0.3.1`（core `0.2.2`）/ mox-id `0.1.5` / moxwebgpu `1.3.2` / pdf-lib-plus `1.21.0`；顶层 `generatedAt` 同步到 12-11。版本取自各仓真实构建文件，小模型仓 `mox-llm-studio` 按要求排除。

@@ -9,7 +9,7 @@
   <a href="https://github.com/codecloud-dev/moxsh-suite"><img src="https://img.shields.io/badge/MoX_Series-%E8%B5%84%E4%BA%A7%E6%80%BB%E5%85%A5%E5%8F%A3-8a7bff?style=for-the-badge&logo=github&logoColor=white" alt="MoX Series: 资产总入口"></a>
   <a href="https://github.com/codecloud-dev/moxsh-suite/blob/master/README.md"><img src="https://img.shields.io/badge/monorepo-%E5%AD%90%E6%A8%A1%E5%9D%97-14181A?style=for-the-badge&logo=git&logoColor=F05032" alt="monorepo: 子模块"></a>
   <a href="https://github.com/codecloud-dev/moxsh-suite/blob/master/README.md"><img src="https://img.shields.io/badge/docs-%E8%AE%BE%E8%AE%A1_%2F_%E8%A7%84%E8%8C%83-14181A?style=for-the-badge&logo=gitbook&logoColor=2088FF" alt="docs: 设计 / 规范"></a>
-  <a href="https://github.com/codecloud-dev/moxsh-suite/blob/master/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1-14181A?style=for-the-badge&logo=github&logoColor=37d5d3" alt="version: 1.0.1"></a>
+  <a href="https://github.com/codecloud-dev/moxsh-suite/blob/master/CHANGELOG.md"><img src="https://img.shields.io/badge/version-1.0.1.0001-14181A?style=for-the-badge&logo=github&logoColor=37d5d3" alt="version: 1.0.1.0001"></a>
   <a href="https://github.com/codecloud-dev/moxsh-suite/blob/master/README.md"><img src="https://img.shields.io/badge/docs-%E4%B8%AD_%2F_EN-14181A?style=for-the-badge&logo=gitbook&logoColor=ff7ac3" alt="docs: 中 / EN"></a>
 </p>
 
@@ -106,7 +106,7 @@ If the new commit changes `versionName`, **also update `moxsh-terminal`'s versio
 `app/moxsh/app/build.gradle.kts` at the pinned commit and fails the PR on mismatch.
 CI first checks out the public `app` submodule with `git submodule update --init --depth 1 app`;
 the private `site` submodule is never checked out.
-The matrix currently carries the `2026-12-03`, `2026-12-05` and `2026-12-10` lines; last verified `2026-12-10`. The newest batch captures terminal `1.2.2` and the "official capabilities as default bundles" model across eight repos; the small-model repo `mox-llm-studio` is intentionally excluded.
+This repo ships no binary; under the new version rule it is marked `1.0.1.0001` (tag `v1.0.1.0001`) for this docs/CI contract upgrade. Four-segment versions live in tags / Releases / CHANGELOG; npm semver rejects four segments and this repo has no top-level `package.json`. The matrix currently carries the `2026-12-18` and `2026-12-20` lines; last verified `2026-12-20`. The newest batch, `2026-12-20 full-suite four-segment version extension`, registers target versions for 11 repos. `mox-llm-studio` is a fully self-developed, embedded, zero-third-party-dependency inference engine (not a small model) and is included as a major-change repo (`.0100`); the only excluded repo is the uncloned small-model repo `molecule-lm`.
 
 ## 📑 Directory navigation
 

@@ -42,7 +42,12 @@ for (const line of m.releaseLines ?? []) {
   // checkout（如 main HEAD）的版本，会把「子模块没更新」误判成「矩阵写错了」。
   const gradle = join(ROOT, 'app', 'moxsh', 'app', 'build.gradle.kts');
   const isLatest = line.generatedAt === latestGeneratedAt;
-  if (term && isLatest && existsSync(gradle)) {
+  // 四段式版本是跨仓发布「目标版本」（以 tag / Release 为准），不是某个仓库
+  // 构建文件里的三段 versionName；拿目标版本去核对源码真值必然误报，故跳过。
+  const fourSegmentTarget = /\.\d{4}$/.test(term?.version ?? '');
+  if (term && isLatest && fourSegmentTarget) {
+    console.log(`  · ${line.line} 声明四段式目标版本 ${term.version}，跳过与构建文件三段 versionName 的核对（目标版本以 tag / Release 为准）`);
+  } else if (term && isLatest && existsSync(gradle)) {
     let atPin = false;
     try {
       const tree = execFileSync('git', ['ls-tree', 'HEAD', 'app'], { cwd: ROOT, encoding: 'utf8' });
